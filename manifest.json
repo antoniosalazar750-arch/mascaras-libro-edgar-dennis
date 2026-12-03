@@ -1,0 +1,21 @@
+{
+ "name": "¿Qué máscara llevas puesta?",
+ "short_name": "Máscaras",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#fbf7f2",
+ "theme_color": "#1f2340",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
