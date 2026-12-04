@@ -36,7 +36,7 @@ window.APP = {
     cargas: "Lo que cargas",
     muestro: "Lo que muestras",
     cargo: "Lo que cargas",
-    nota: "Es el mismo dibujo: derecho sonríe, volteado llora."
+    nota: ""
   },
 
   prensa: null,

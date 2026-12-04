@@ -259,7 +259,7 @@ function result(){
   <div class="kicker">${weak?"Ninguna apareció con fuerza. La que más vale la pena revisar es":(nm?nm+", "+esc(TX.resultado):cap1(esc(TX.resultado)))}</div>
   <h1>${esc(m.nombre)}</h1>
   ${A.voltea&&m.muestras?`<div class="two mc"><div class="box"><img src="${esc(A.voltea.imgMuestras)}" alt=""><span>${esc(A.voltea.muestras)}</span><strong>${esc(m.muestras)}</strong></div><div class="box"><img src="${esc(A.voltea.imgCargas)}" alt=""><span>${esc(A.voltea.cargas)}</span><strong>${esc(m.cargas)}</strong></div></div>
-  <p class="mcnote">${esc(A.voltea.nota)}</p>
+  ${A.voltea.nota?`<p class="mcnote">${esc(A.voltea.nota)}</p>`:""}
   <div class="nace"><span>${esc(TX.caja2)}</span><strong>${esc(m.nace)}</strong></div>`:`<div class="two"><div class="box"><span>${esc(TX.caja1)}</span><strong>${esc(m.define)}</strong></div><div class="box"><span>${esc(TX.caja2)}</span><strong>${esc(m.nace)}</strong></div></div>`}
   <p>${esc(m.reflexion)}</p>
   ${m.audio?`<h3>Escucha a ${esc(B.autorCorto)}</h3><audio controls preload="none" src="${esc(m.audio)}"></audio>`:""}
