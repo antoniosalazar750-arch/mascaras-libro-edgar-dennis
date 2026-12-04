@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ====== EDITA SOLO ESTAS LÍNEAS DEL ENCABEZADO ====== -->
 <title>Máscaras · Edgar Dennis</title>
-<meta name="description" content="Comprender cómo nace una adicción es el primer paso para recuperar tu vida. Pide tu ejemplar dedicado por Edgar Dennis.">
+<meta name="description" content="Comprender cómo nace una adicción es el primer paso para recuperar tu vida. Conoce el libro de Edgar Dennis y pide tu ejemplar.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Máscaras · Edgar Dennis">
-<meta property="og:description" content="Pide tu ejemplar dedicado y firmado por el autor.">
+<meta property="og:description" content="¿Qué máscara llevas puesta? Conoce el libro y pide tu ejemplar.">
 <meta property="og:image" content="https://mascaras-libro-edgar-dennis.vercel.app/og.jpg">
 <meta name="theme-color" content="#1f2340">
 <!-- ====== FIN DE LO EDITABLE ====== -->
@@ -30,17 +30,18 @@ p{margin:0 0 14px}.mute{color:var(--mute)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--g1) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
 nav b{font:500 17px Newsreader,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav a{flex:none;color:var(--g1);background:var(--soft);text-decoration:none;font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:999px}
+nav a{flex:none;color:var(--deep);background:var(--soft);text-decoration:none;font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:999px}
 .hero{background:radial-gradient(120% 80% at 50% 0%,var(--g2),var(--g1) 75%);color:#fff;padding:42px 0 54px;text-align:center}
 .hero img{width:min(62vw,260px);border-radius:6px;box-shadow:0 26px 50px rgba(0,0,0,.45);margin:0 auto 28px;display:block}
 .hero .by{color:var(--soft);font-weight:500;margin-bottom:8px}
 .hero p.lead{font-size:18px;color:#ffffffd9;max-width:30em;margin:0 auto 26px}
 .btn{appearance:none;border:0;border-radius:14px;background:var(--deep);color:#fff;font:600 17px Inter,sans-serif;min-height:54px;padding:0 22px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.25}
-.btn.gold{background:var(--soft);color:var(--g1)}
+.btn.gold{background:var(--soft);color:var(--deep)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.92}
 .btn.small{min-height:46px;font-size:15px}
 .ctas{display:grid;gap:10px;max-width:380px;margin:0 auto}
 .price{margin-top:14px;font-size:14px;color:#ffffffc0}
+section,#pedido{scroll-margin-top:66px}
 section{padding:54px 0;border-bottom:1px solid var(--line)}
 .list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .list li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 46px;position:relative}
@@ -82,13 +83,19 @@ textarea{min-height:84px;resize:vertical}
 .faq details p{margin:10px 0 0;color:var(--mute)}
 .shop{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .shop img{width:90px;border-radius:5px;box-shadow:0 10px 20px rgba(0,0,0,.2);flex:none}
+.hook{background:color-mix(in srgb,var(--soft) 35%,var(--bg))}
+.hook .qs p{font:italic 400 22px/1.35 Newsreader,Georgia,serif;margin:0 0 12px;padding-left:16px;border-left:3px solid var(--acc)}
+.hook h2{margin-top:22px}
+.buy{display:grid;gap:12px;margin-top:18px}
+.bopt{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.bopt b{display:block;font-size:18px;line-height:1.3}.bopt em{display:block;font-style:normal;font-weight:700;color:var(--deep);margin-top:2px}.bopt span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 footer{padding:34px 0 50px;font-size:13px;color:var(--mute);text-align:center}
 footer a{color:inherit}
 .hide{display:none!important}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b id="navt"></b><a href="#pedido" data-ev="clic_nav_pedido">Pedir dedicado</a></div></nav>
+<nav><div class="wrap"><b id="navt"></b><a href="#comprar" data-ev="clic_nav_comprar">Pedir mi libro</a></div></nav>
 <div id="root"></div>
 <script src="contenido.js"></script>
 <script>
@@ -120,11 +127,18 @@ $("root").innerHTML=`
  <h1>${esc(L.titular||B.titulo)}</h1>
  <p class="lead">${esc(L.bajada||B.gancho)}</p>
  <div class="ctas">
-  <a class="btn gold" href="#pedido" data-ev="clic_hero_pedido">Quiero mi ejemplar dedicado</a>
+  <a class="btn gold" href="#comprar" data-ev="clic_hero_comprar">Quiero mi libro</a>
   <a class="btn ghost small" href="./?utm_source=landing" data-ev="clic_hero_test">${esc(L.testBoton||"Haz el test del libro")}</a>
  </div>
- ${P.uno&&P.uno.precio?`<div class="price">${esc(P.uno.precio)}${L.envio?` ${esc(L.envio)}`:""} · Firmado y dedicado por ${esc(B.autorCorto||B.autor)}</div>`:""}
 </div></header>
+
+${L.gancho?`<section class="hook"><div class="wrap">
+ <div class="kicker">${esc(L.gancho.kicker||"Antes de seguir")}</div>
+ <div class="qs">${L.gancho.preguntas.map(q=>`<p>${esc(q)}</p>`).join("")}</div>
+ <h2>${esc(L.gancho.titulo)}</h2>
+ <a class="btn" href="./?utm_source=landing-gancho" data-ev="clic_gancho_test">${esc(L.gancho.boton||"Hacer el test")}</a>
+ ${L.gancho.nota?`<p class="mute" style="font-size:14px;margin:10px 0 0;text-align:center">${esc(L.gancho.nota)}</p>`:""}
+</div></section>`:""}
 
 ${L.paraQuien?`<section><div class="wrap">
  <div class="kicker">Para quién es</div><h2>${esc(L.paraQuienTitulo||"Este libro es para ti si…")}</h2>
@@ -156,9 +170,18 @@ ${PR?`<section><div class="wrap"><div class="press">
  <a class="btn gold" href="./?utm_source=landing" data-ev="clic_test">Hacer el test</a>
 </div></div></section>
 
-<section id="pedido"><div class="wrap">
- <div class="kicker">Ejemplar dedicado</div><h2>${esc(L.pedidoTitulo||"Pide tu libro firmado y dedicado")}</h2>
- <p class="mute">${esc(L.pedidoTexto||"Lo dedicamos a mano para ti o para la persona que elijas y te lo enviamos.")}</p>
+<section id="comprar"><div class="wrap">
+ <div class="kicker">Pide tu ejemplar</div><h2>${esc(L.comprarTitulo||"¿Cómo quieres tu libro?")}</h2>
+ <p class="mute">${esc(L.comprarTexto||"Elige la forma que te quede mejor.")}</p>
+ <div class="buy">
+  <div class="bopt"><div><b>${esc(L.dedicado&&L.dedicado.titulo||"Firmado y dedicado por "+(B.autorCorto||B.autor))}</b>${P.uno&&P.uno.precio?`<em>${esc(P.uno.precio)}${L.envio?` ${esc(L.envio)}`:""}</em>`:""}<span>${esc(L.dedicado&&L.dedicado.texto||"")}</span></div><button class="btn small" type="button" id="opendd" data-ev="clic_opcion_dedicado">Lo quiero dedicado</button></div>
+  ${C.ml?`<div class="bopt"><div><b>Mercado Libre</b><span>${esc(L.textoML||"Compra con tu cuenta de Mercado Libre.")}</span></div><a class="btn small" data-ev="clic_mercadolibre" href="${esc(C.ml)}" target="_blank" rel="noopener">Comprar en Mercado Libre</a></div>`:""}
+  ${C.amz?`<div class="bopt"><div><b>Amazon</b><span>${esc(L.textoAmz||"Compra con tu cuenta de Amazon.")}</span></div><a class="btn small" data-ev="clic_amazon" href="${esc(C.amz)}" target="_blank" rel="noopener">Comprar en Amazon</a></div>`:""}
+  ${C.editorial?`<div class="bopt"><div><b>${esc(B.editorial||"Editorial")}</b><span>Compra en línea directo con la editorial.</span></div><a class="btn small" data-ev="clic_editorial" href="${esc(C.editorial)}" target="_blank" rel="noopener">Comprar en ${esc(B.editorial||"la editorial")}</a></div>`:""}
+ </div>
+ <div id="pedido" class="hide">
+ <h3 style="margin-top:30px">${esc(L.pedidoTitulo||"Tu ejemplar firmado y dedicado")}</h3>
+ <p class="mute">${esc(L.pedidoTexto||"")}</p>
  <div class="steps">
   <div><i>1</i><span>Llena tus datos y a quién va dedicado.</span></div>
   <div><i>2</i><span>Se abre WhatsApp con tu pedido listo: solo presiona enviar.</span></div>
@@ -191,13 +214,8 @@ ${PR?`<section><div class="wrap"><div class="press">
   <button class="btn" type="submit">Enviar mi pedido por WhatsApp</button>
  </form>
  <div class="done hide" id="pdone"></div>
+ </div>
 </div></section>
-
-${(()=>{const T=[C.editorial&&["clic_editorial","Comprar en "+(B.editorial||"la editorial"),C.editorial],C.ml&&["clic_mercadolibre","Comprar en Mercado Libre",C.ml],C.amz&&["clic_amazon","Comprar en Amazon",C.amz]].filter(Boolean);if(!T.length)return"";const donde=[C.editorial&&("la tienda de "+(B.editorial||"la editorial")),C.ml&&"Mercado Libre",C.amz&&"Amazon"].filter(Boolean);return `<section><div class="wrap"><div class="press">
- <div class="kicker">Compra en línea</div><h3>¿Lo quieres sin dedicatoria?</h3>
- <p class="mute">Cómpralo en línea en ${esc(donde.length>1?donde.slice(0,-1).join(", ")+" o "+donde.slice(-1):donde[0])}.</p>
- <div style="display:grid;gap:10px">${T.map((t,i)=>`<a class="btn${i?" ghost small":""}" ${i?'style="color:var(--ink)"':""} data-ev="${t[0]}" href="${esc(t[2])}" target="_blank" rel="noopener">${esc(t[1])}</a>`).join("")}</div>
-</div></div></section>`})()}
 
 ${L.faq?`<section class="faq"><div class="wrap">
  <div class="kicker">Preguntas frecuentes</div><h2>Antes de pedirlo</h2>
@@ -218,6 +236,9 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a
 const dir=$("dir");
 document.querySelectorAll('input[name=ent]').forEach(r=>r.onchange=()=>dir.classList.toggle("hide",r.value==="local"&&r.checked));
 track("visita_landing");
+const openDD=()=>{const f=$("pedido");f.classList.remove("hide");f.scrollIntoView({behavior:"smooth",block:"start"})};
+$("opendd").onclick=openDD;
+if(location.hash==="#pedido")setTimeout(openDD,300);
 
 $("pf").onsubmit=e=>{
  e.preventDefault();

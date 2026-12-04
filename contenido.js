@@ -7,7 +7,8 @@ window.APP = {
     comunidad: "",          // enlace del grupo de WhatsApp de Edgar
     registro: true,
     sitio: "mascaras-libro-edgar-dennis.vercel.app",
-    firmado: "libro.html#pedido",
+    firmado: "libro.html#comprar",
+    landing: "libro.html",
     editorial: "",          // enlace del libro en la tienda de WAS
     ml: "https://meli.la/2LqXBWM",
     amz: "https://www.amazon.com.mx/dp/9689795120"
@@ -19,7 +20,7 @@ window.APP = {
     autor: "Edgar Dennis",
     autorCorto: "Edgar",
     editorial: "WAS Editorial",
-    precio: "",             // ej. "$379"
+    precio: "$379",
     portada: "libro.jpg",
     portadaCompacta: true,
     gancho: "Nadie elige convertirse en adicto. Yo tampoco lo elegí.",
@@ -43,7 +44,7 @@ window.APP = {
     prefijo: "MS",
     titular: "Máscaras",
     bajada: "Comprender cómo nace una adicción es el primer paso para recuperar tu vida.",
-    testBoton: "Haz el test: ¿qué máscara llevas puesta?",
+    testBoton: "¿Qué máscara llevas puesta? Haz el test",
     paraQuienTitulo: "Este libro es para ti si…",
     paraQuien: [
       "Vives una adicción y ya no te reconoces en el espejo.",
@@ -75,19 +76,36 @@ window.APP = {
     ],
     testTitulo: "¿Qué máscara llevas puesta?",
     testTexto: "15 frases, tres minutos. Descubre qué máscara construiste para sobrevivir y da el primer paso para quitártela.",
-    pedidoTitulo: "Pide tu libro firmado y dedicado por Edgar",
-    pedidoTexto: "Edgar lo dedica a mano para ti o para la persona que elijas, y te lo enviamos a donde estés.",
+    pedidoTitulo: "Tu ejemplar firmado y dedicado",
+    pedidoTexto: "Déjanos tus datos y a quién va dedicado. Se abre WhatsApp con tu pedido listo para enviar.",
     precios: {
-      uno: { precio: "", pago: "" }   // ej. { precio: "$379", pago: "https://mpago.la/..." }
+      uno: { precio: "$379", pago: "https://mpago.li/322TZuR", nota: "El precio ya incluye el envío. Al pagar, manda tu comprobante por el mismo WhatsApp." }
     },
+    envio: "con envío incluido",
     entregaLocal: "",
+    gancho: {
+      kicker: "Antes de seguir",
+      preguntas: [
+        "¿Alguna vez dijiste “no pasa nada” cuando sí pasaba?",
+        "¿Te muestras fuerte para que nadie vea lo que cargas?",
+        "¿Buscas algo que apague lo que sientes?"
+      ],
+      titulo: "Detrás de cada respuesta hay una máscara. Descubre cuál llevas tú.",
+      boton: "Descubre tu máscara",
+      nota: "15 frases, tres minutos. Gratis."
+    },
+    comprarTitulo: "¿Cómo quieres tu libro?",
+    comprarTexto: "Elige la forma que te quede mejor.",
+    dedicado: { titulo: "Firmado y dedicado por Edgar", texto: "Edgar lo dedica a mano para ti o para quien elijas y te lo enviamos por paquetería." },
+    textoML: "Compra con tu cuenta de Mercado Libre.",
+    textoAmz: "Compra con tu cuenta de Amazon.",
     combo: null,
     faq: [
-      ["¿Cómo se envía?", "Por paquetería a todo México. Te confirmamos el total por WhatsApp antes de pagar."],
-      ["¿Cómo pago?", "Con tarjeta o transferencia a través de Mercado Pago. Te mandamos el enlace por WhatsApp junto con el total."],
-      ["¿Cuándo lo envían?", "Lo dedicamos y lo enviamos por paquetería en cuanto se confirma tu pago."],
+      ["¿Cuál opción me conviene?", "Si lo quieres firmado y dedicado por Edgar, pídelo aquí: cuesta $379 con envío incluido. Si prefieres comprar con tu cuenta, elige Mercado Libre o Amazon."],
+      ["¿Cómo pago el ejemplar dedicado?", "Con tarjeta o transferencia a través de Mercado Pago. Al enviar tu pedido aparece el botón de pago."],
+      ["¿Cuándo envían el ejemplar dedicado?", "Edgar lo dedica y lo enviamos por paquetería en cuanto se confirma tu pago."],
       ["¿Puedo regalarlo?", "Sí. Escribe el nombre de la persona en la dedicatoria y la dirección donde quieres que llegue. Puede ser un buen primer paso para alguien que amas."],
-      ["¿Lo puedo comprar sin dedicatoria?", "Sí, en línea en Mercado Libre o Amazon. Los botones están arriba de estas preguntas."]
+      ["¿Puedo pedir más de uno?", "Sí. En el pedido dedicado eliges la cantidad, y cada ejemplar puede llevar su dedicatoria; escríbelo en el mensaje especial."]
     ],
     redes: [["Instagram", "https://www.instagram.com/edgardennis.oficial"]]
   },
@@ -105,7 +123,7 @@ window.APP = {
     tarjeta2: "Lo que hay detrás",
     ritualTitulo: "7 días para mirarte de frente",
     nota: "¿Qué máscara estás listo para soltar?",
-    firmado: "Pide tu ejemplar dedicado",
+    firmado: "Pide tu ejemplar",
     notaIntro: "Un ejercicio de reflexión basado en el libro. No es un diagnóstico.",
     pieLegal: "Ejercicio de reflexión; no es un diagnóstico ni sustituye atención profesional. Si tú o alguien que amas necesita orientación sobre una adicción, llama a la Línea de la Vida: 800 911 2000 (gratuita, 24 horas)."
   },
