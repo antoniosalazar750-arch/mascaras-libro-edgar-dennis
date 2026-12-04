@@ -80,6 +80,13 @@ audio{width:100%;margin:6px 0 4px}
 .day b{display:block;font-size:15px;font-weight:600}.day span{display:block;font-size:14px;color:var(--mute)}
 .day.done b{text-decoration:line-through;opacity:.6}
 .story{width:min(100%,330px);aspect-ratio:9/16;margin:8px auto 10px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);display:flex;flex-direction:column;justify-content:space-between;padding:26px 22px;color:#fff;box-shadow:0 12px 30px rgba(15,76,92,.18)}
+.two.mc .box{text-align:center}.two.mc .box img{width:100%;max-width:130px;aspect-ratio:1;object-fit:contain;display:block;margin:0 auto 6px;mix-blend-mode:multiply}
+.two.mc .box strong{display:block;margin-top:4px;line-height:1.35}
+.mcnote{font:italic 400 19px/1.35 Newsreader,Georgia,serif;text-align:center;color:var(--mute);margin:12px 0 14px}
+.nace{background:color-mix(in srgb,var(--soft) 35%,var(--panel));border-radius:14px;padding:14px 16px;margin-bottom:18px}.nace span{display:block;font-size:13px;color:var(--mute)}.nace strong{font-size:17px}
+.story .smc{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.92);border-radius:14px;padding:10px 8px;color:var(--ink)}
+.story .smc div{text-align:center}.story .smc img{width:72px;height:72px;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto 2px}
+.story .smc i{display:block;font-style:normal;font-size:10px;color:var(--mute)}.story .smc b{display:block;font:500 13px/1.2 Newsreader,Georgia,serif}
 .story svg{position:absolute;left:0;right:0;bottom:44px;width:100%;height:58%}
 .story>div{position:relative}
 .story .lab{font-size:12px}
@@ -251,7 +258,9 @@ function result(){
  view.innerHTML=`<div class="fade">
   <div class="kicker">${weak?"Ninguna apareció con fuerza. La que más vale la pena revisar es":(nm?nm+", "+esc(TX.resultado):cap1(esc(TX.resultado)))}</div>
   <h1>${esc(m.nombre)}</h1>
-  <div class="two"><div class="box"><span>${esc(TX.caja1)}</span><strong>${esc(m.define)}</strong></div><div class="box"><span>${esc(TX.caja2)}</span><strong>${esc(m.nace)}</strong></div></div>
+  ${A.voltea&&m.muestras?`<div class="two mc"><div class="box"><img src="${esc(A.voltea.imgMuestras)}" alt=""><span>${esc(A.voltea.muestras)}</span><strong>${esc(m.muestras)}</strong></div><div class="box"><img src="${esc(A.voltea.imgCargas)}" alt=""><span>${esc(A.voltea.cargas)}</span><strong>${esc(m.cargas)}</strong></div></div>
+  <p class="mcnote">${esc(A.voltea.nota)}</p>
+  <div class="nace"><span>${esc(TX.caja2)}</span><strong>${esc(m.nace)}</strong></div>`:`<div class="two"><div class="box"><span>${esc(TX.caja1)}</span><strong>${esc(m.define)}</strong></div><div class="box"><span>${esc(TX.caja2)}</span><strong>${esc(m.nace)}</strong></div></div>`}
   <p>${esc(m.reflexion)}</p>
   ${m.audio?`<h3>Escucha a ${esc(B.autorCorto)}</h3><audio controls preload="none" src="${esc(m.audio)}"></audio>`:""}
   ${m.cita?`<div class="quote"><q>${esc(m.cita)}</q><small>${esc(B.autor)}, ${esc(B.titulo)}, capítulo ${m.cap}</small></div>`:""}
@@ -265,7 +274,7 @@ function result(){
   <div class="story" role="img" aria-label="Vista previa de tu tarjeta para historias">${A.logoClaro?`<img class="slogo" src="${A.logoClaro}" alt="">`:""}
    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><filter id="sf" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.5"/></filter><linearGradient id="si" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#f6e3b4"/></linearGradient></defs><rect x="126" y="40" width="48" height="104" fill="url(#si)"/><polygon points="126,40 140,48 140,136 126,144" fill="#fff" stroke="#c9d9de"/><rect x="123" y="37" width="54" height="110" fill="none" stroke="#fff" stroke-width="5"/><g filter="url(#sf)" fill="#fff"><ellipse cx="150" cy="156" rx="96" ry="18"/><ellipse cx="108" cy="146" rx="38" ry="22"/><ellipse cx="156" cy="140" rx="44" ry="24"/><ellipse cx="200" cy="150" rx="38" ry="18"/></g></svg>
    <div><div class="lab">${nm?nm+" · ":""}${esc(TX.tarjeta)}</div><div class="big">${esc(m.nombre)}</div>
-   <div class="born">${esc(TX.tarjeta2)}<b>${esc(m.nace)}</b></div></div>
+   ${A.voltea&&m.muestras?`<div class="smc"><div><img src="${esc(A.voltea.imgMuestras)}" alt=""><i>${esc(A.voltea.muestro)}</i><b>${esc(m.muestras)}</b></div><div><img src="${esc(A.voltea.imgCargas)}" alt=""><i>${esc(A.voltea.cargo)}</i><b>${esc(m.cargas)}</b></div></div>`:`<div class="born">${esc(TX.tarjeta2)}<b>${esc(m.nace)}</b></div>`}</div>
    <div class="ft">Haz el test en ${esc(C.sitio)}<br>${esc(B.titulo)} · ${esc(B.autor)}</div>
   </div>
   <div class="stack"><button class="btn" id="dl">Guardar imagen para mis historias</button><button class="btn ghost small" id="cp">Copiar texto para compartir</button></div>
@@ -378,8 +387,22 @@ async function saveStory(m,share){
  x.fillStyle="#ffffff";x.textBaseline="alphabetic";
  x.font="500 40px Inter, sans-serif";x.fillText((st.name?st.name+" · ":"")+TX.tarjeta,90,220);
  x.font="400 128px Newsreader, Georgia, serif";let y=wrap(x,m.nombre,90,370,900,128);
+ if(A.voltea&&m.muestras){
+  const ld=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+  const [i1,i2]=await Promise.all([ld(A.voltea.imgMuestras),ld(A.voltea.imgCargas)]);
+  const py=Math.max(y+10,760),ph=760;x.fillStyle="rgba(255,255,255,.94)";
+  x.beginPath();if(x.roundRect)x.roundRect(70,py,940,ph,40);else x.rect(70,py,940,ph);x.fill();
+  x.fillStyle=TM.acento||"#b08a3e";x.fillRect(539,py+60,2,ph-120);
+  [[i1,A.voltea.muestro,m.muestras,300],[i2,A.voltea.cargo,m.cargas,780]].forEach(([im,lab,txt,cx])=>{
+   if(im){x.save();x.globalCompositeOperation="multiply";x.drawImage(im,cx-170,py+40,340,340);x.restore()}
+   x.fillStyle=TM.texto||"#222";x.textAlign="center";x.font="500 34px Inter, sans-serif";x.fillText(lab,cx,py+430);
+   x.font="500 50px Newsreader, Georgia, serif";const ws=txt.split(" ");let ln="",yy=py+500;
+   for(const w of ws){const t=ln?ln+" "+w:w;if(x.measureText(t).width>400&&ln){x.fillText(ln,cx,yy);ln=w;yy+=58}else ln=t}if(ln)x.fillText(ln,cx,yy);
+   x.textAlign="left"});
+  x.fillStyle="#ffffff";
+ }else{
  x.font="500 40px Inter, sans-serif";x.fillText(TX.tarjeta2,90,y+40);
- x.font="500 72px Newsreader, Georgia, serif";wrap(x,m.nace,90,y+130,900,80);
+ x.font="500 72px Newsreader, Georgia, serif";wrap(x,m.nace,90,y+130,900,80);}
  x.fillStyle=escImg?"rgba(255,255,255,.4)":"rgba(15,76,92,.35)";x.fillRect(90,1690,900,3);
  x.fillStyle=escImg?"#ffffff":TM.fuerte;let fs=40;const site="Haz el test en "+C.sitio;
  do{x.font=`600 ${fs}px Inter, sans-serif`;fs-=2}while(x.measureText(site).width>900&&fs>22);

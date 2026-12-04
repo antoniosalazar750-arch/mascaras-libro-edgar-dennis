@@ -29,6 +29,16 @@ window.APP = {
     evento: null
   },
 
+  voltea: {
+    imgMuestras: "dibujo-muestras.jpg",
+    imgCargas: "dibujo-cargas.jpg",
+    muestras: "Lo que muestras",
+    cargas: "Lo que cargas",
+    muestro: "Lo que muestras",
+    cargo: "Lo que cargas",
+    nota: "Es el mismo dibujo: derecho sonríe, volteado llora."
+  },
+
   prensa: null,
   tienda: null,
 
@@ -83,6 +93,18 @@ window.APP = {
     },
     envio: "con envío incluido",
     entregaLocal: "",
+    voltea: {
+      img: "dibujo.jpg",
+      kicker: "El dibujo de la portada",
+      titulo: "Lo que muestras y lo que cargas",
+      texto: "Este dibujo lo hizo la hija de Edgar cuando tenía tres años: el retrato de un hombre lleno de máscaras. Derecho, sonríe. Volteado, llora. Así se vive una adicción: por fuera, todo bien; por dentro, una batalla que nadie ve.",
+      muestras: { t: "Lo que muestras", s: "Así te ven los demás" },
+      cargas: { t: "Lo que cargas", s: "Así te sientes por dentro" },
+      boton: "Voltéalo",
+      botonVolver: "Regrésalo",
+      cierre: "¿Y tú? ¿Qué cargas detrás de lo que muestras?",
+      cta: "Descubre tu máscara"
+    },
     gancho: {
       kicker: "Antes de seguir",
       preguntas: [
@@ -118,9 +140,9 @@ window.APP = {
     empezar: "Mirarme de frente",
     resultado: "la máscara que más llevas es",
     caja1: "La máscara",
-    caja2: "Lo que hay detrás",
+    caja2: "Lo que puedes recuperar",
     tarjeta: "La máscara que me estoy quitando",
-    tarjeta2: "Lo que hay detrás",
+    tarjeta2: "Lo que estoy recuperando",
     ritualTitulo: "7 días para mirarte de frente",
     nota: "¿Qué máscara estás listo para soltar?",
     firmado: "Pide tu ejemplar",
@@ -137,14 +159,14 @@ window.APP = {
     ["{tecnica} · 1", "{paso1}"],
     ["{tecnica} · 2", "{paso2}"],
     ["{tecnica} · 3", "{paso3}"],
-    ["Mira lo que hay detrás", "Describe en tres líneas a la persona que hay detrás de la máscara: {naceMin}."],
+    ["Lo que muestras y lo que cargas", "Escribe dos columnas: lo que le muestras a los demás y lo que cargas por dentro. Después escribe lo que quieres recuperar: {naceMin}."],
     ["Lee el capítulo {cap}", "“{capTitulo}”. Subraya la frase que más te confronte."],
     ["Si no es ahora, ¿cuándo?", "Cuéntale a alguien de confianza qué máscara estás soltando. Decirlo en voz alta es el primer paso de la salida."]
   ],
 
   intro: {
     titulo: "¿Qué máscara llevas puesta?",
-    texto: "15 frases, tres minutos. Descubre qué máscara construiste para sobrevivir y da el primer paso para quitártela.",
+    texto: "Todos mostramos algo por fuera y cargamos otra cosa por dentro. 15 frases, tres minutos: descubre qué máscara construiste para sobrevivir y da el primer paso para quitártela.",
     verso: { t: "Nadie elige convertirse en adicto. Yo tampoco lo elegí.", r: "Edgar Dennis, Máscaras" }
   },
 
@@ -153,6 +175,8 @@ window.APP = {
   resultados: {
     A: {
       nombre: "El que puede con todo", define: "Sostener una imagen de fuerza para no pedir ayuda",
+      muestras: "Que puedes con todo y no necesitas a nadie.",
+      cargas: "El cansancio de sostenerlo todo solo.",
       nace: "La libertad de decir: necesito ayuda",
       cap: 5, capTitulo: "La salida: RCP del alma",
       reflexion: "Construiste la imagen de alguien que siempre puede, que no necesita a nadie y que lo tiene controlado. Esa imagen te protegió, pero también te dejó solo con lo que más pesa. Decir “no puedo solo” no es una derrota: es el acto más valiente de todos.",
@@ -166,6 +190,8 @@ window.APP = {
     },
     B: {
       nombre: "El “no pasa nada”", define: "Minimizar lo que empieza a crecer",
+      muestras: "Que todo está bajo control.",
+      cargas: "Lo que crece en silencio porque nadie lo atiende.",
       nace: "La atención que cuida tu jardín",
       cap: 2, capTitulo: "La maleza",
       reflexion: "Lo que no se atiende no desaparece: crece en silencio. “Es solo una vez”, “no es para tanto”, “lo tengo bajo control”. Mirar a tiempo no es exagerar, es cuidarte.",
@@ -179,6 +205,8 @@ window.APP = {
     },
     C: {
       nombre: "El que siente demasiado", define: "Callar una sensibilidad que nadie te enseñó a manejar",
+      muestras: "Que nada te afecta.",
+      cargas: "Emociones intensas que nadie te enseñó a manejar.",
       nace: "Tu sensibilidad como fortaleza",
       cap: 3, capTitulo: "El origen",
       reflexion: "Sentir con intensidad no te hace débil. El problema empieza cuando nadie te enseña qué hacer con lo que sientes y aprendes a esconderlo o a apagarlo.",
@@ -192,6 +220,8 @@ window.APP = {
     },
     D: {
       nombre: "La herida sin perdonar", define: "Cargar con un resentimiento o una culpa que no se ha cerrado",
+      muestras: "Que eso ya quedó atrás.",
+      cargas: "Un resentimiento o una culpa que te sigue quemando.",
       nace: "El perdón que corta la cadena",
       cap: 5, capTitulo: "La salida: RCP del alma",
       reflexion: "Debajo de mucho dolor hay resentimiento: hacia alguien que no estuvo, hacia la vida o hacia ti mismo. Mientras lo cargas, el que se quema eres tú. Perdonar no es olvidar ni decir que estuvo bien: es dejar de definirte por la herida.",
@@ -205,6 +235,8 @@ window.APP = {
     },
     E: {
       nombre: "El que necesita escapar", define: "Buscar algo que apague lo que sientes",
+      muestras: "Que solo te estás relajando o divirtiendo.",
+      cargas: "Un dolor que buscas apagar para no sentirlo.",
       nace: "Aprender a vivir la vida tal y como es",
       cap: 1, capTitulo: "El secuestro",
       reflexion: "Cuando algo duele, buscas algo que lo calme rápido: una copa, la pantalla, la comida, el trabajo o cualquier otra salida. Funciona un rato, pero el alivio se vuelve costumbre y la costumbre, necesidad. Nadie elige convertirse en adicto; el camino casi siempre empieza buscando alivio.",
